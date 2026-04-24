@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#f9f9f7"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:text="複利計算器"
+                android:textColor="#1a1a18"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btn_reset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:backgroundTint="#f1efe8"
+                android:text="預設"
+                android:textColor="#185FA5"
+                app:cornerRadius="8dp" />
+        </RelativeLayout>
+
+        <!-- Controls -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:rowCount="2"
+            android:alignmentMode="alignMargins"
+            android:columnOrderPreserved="false"
+            android:layout_marginBottom="16dp">
+
+            <!-- Principal -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical"
+                android:layout_margin="4dp">
+                <TextView
+                    android:id="@+id/lbl_principal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="初始投資 350 萬"
+                    android:textSize="13sp"
+                    android:textColor="#666" />
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/slider_principal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="0"
+                    android:valueTo="2000"
+                    android:value="350"
+                    app:thumbColor="#185FA5"
+                    app:trackColorActive="#185FA5" />
+                <EditText
+                    android:id="@+id/et_principal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal"
+                    android:text="350"
+                    android:textColor="#185FA5"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Rate -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical"
+                android:layout_margin="4dp">
+                <TextView
+                    android:id="@+id/lbl_rate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="年利率 15.0%"
+                    android:textSize="13sp"
+                    android:textColor="#666" />
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/slider_rate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="0.1"
+                    android:valueTo="100"
+                    android:value="15"
+                    app:thumbColor="#185FA5"
+                    app:trackColorActive="#185FA5" />
+                <EditText
+                    android:id="@+id/et_rate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal"
+                    android:text="15"
+                    android:textColor="#185FA5"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Contribution -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical"
+                android:layout_margin="4dp">
+                <TextView
+                    android:id="@+id/lbl_contrib"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="每月定投 2 萬/月"
+                    android:textSize="13sp"
+                    android:textColor="#666" />
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/slider_contrib"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="0"
+                    android:valueTo="10"
+                    android:value="2"
+                    app:thumbColor="#185FA5"
+                    app:trackColorActive="#185FA5" />
+                <EditText
+                    android:id="@+id/et_contrib"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal"
+                    android:text="2"
+                    android:textColor="#185FA5"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Years -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:orientation="vertical"
+                android:layout_margin="4dp">
+                <TextView
+                    android:id="@+id/lbl_years"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="年數 5 年"
+                    android:textSize="13sp"
+                    android:textColor="#666" />
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/slider_years"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:valueFrom="1"
+                    android:valueTo="100"
+                    android:value="5"
+                    app:thumbColor="#185FA5"
+                    app:trackColorActive="#185FA5" />
+                <EditText
+                    android:id="@+id/et_years"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:text="5"
+                    android:textColor="#185FA5"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </GridLayout>
+
+        <!-- Metrics -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="#f1efe8"
+                android:padding="12dp"
+                android:layout_marginEnd="4dp"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="總投入"
+                    android:textSize="12sp"
+                    android:textColor="#666" />
+                <TextView
+                    android:id="@+id/m_invested"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#1a1a18" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="#f1efe8"
+                android:padding="12dp"
+                android:layout_marginEnd="4dp"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="利息收益"
+                    android:textSize="12sp"
+                    android:textColor="#666" />
+                <TextView
+                    android:id="@+id/m_interest"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#185FA5" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="#f1efe8"
+                android:padding="12dp"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="最終餘額"
+                    android:textSize="12sp"
+                    android:textColor="#666" />
+                <TextView
+                    android:id="@+id/m_balance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#1a1a18" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Chart -->
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/chart"
+            android:layout_width="match_parent"
+            android:layout_height="260dp"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Legend -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+            <View
+                android:layout_width="28dp"
+                android:layout_height="3dp"
+                android:layout_gravity="center_vertical"
+                android:background="#B5D4F4" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" 總投入金額  "
+                android:textSize="12sp"
+                android:textColor="#666" />
+            <View
+                android:layout_width="28dp"
+                android:layout_height="3dp"
+                android:layout_gravity="center_vertical"
+                android:background="#185FA5" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=" 含利息餘額"
+                android:textSize="12sp"
+                android:textColor="#666" />
+        </LinearLayout>
+
+        <!-- Summary -->
+        <TextView
+            android:id="@+id/summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#f1efe8"
+            android:padding="16dp"
+            android:lineSpacingExtra="4dp"
+            android:textColor="#444"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
